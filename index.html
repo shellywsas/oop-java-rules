@@ -3,10 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light dark" />
   <title>ירושה, הכלה ופולימורפיזם ב-Java — כללי היסוד</title>
   <style>
     :root {
+      color-scheme: light;
+      --bg: #f4f7ff;
+      --surface: #ffffff;
+      --surface-2: #edf2ff;
+      --border: #d5e0f5;
+      --border-soft: #e6ecf8;
+      --text: #182238;
+      --text-muted: #51607d;
+      --accent: #2563eb;
+      --accent-soft: #e8f0ff;
+      --green: #059669;
+      --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --red: #e11d48;
+      --red-soft: #ffe4e6;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --code-bg: #f6f9ff;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 16px rgba(37, 99, 235, 0.06);
+    }
+
+    html:has(body.dark) {
+      color-scheme: dark;
+    }
+
+    body.dark {
       color-scheme: dark;
       --bg: #161922;
       --surface: #1e2330;
@@ -26,36 +55,7 @@
       --purple: #cbb2ff;
       --purple-soft: rgba(203, 178, 255, 0.14);
       --code-bg: #13161f;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
-    }
-
-    html:has(body.light) {
-      color-scheme: light;
-    }
-
-    body.light {
-      color-scheme: light;
-      --bg: #f5f3ee;
-      --surface: #fffdf9;
-      --surface-2: #edeae2;
-      --border: #cfc9bc;
-      --border-soft: #e2ddd2;
-      --text: #1f2430;
-      --text-muted: #525968;
-      --accent: #1d5fbf;
-      --accent-soft: rgba(29, 95, 191, 0.10);
-      --green: #166f43;
-      --green-soft: rgba(22, 111, 67, 0.10);
-      --amber: #945800;
-      --amber-soft: rgba(148, 88, 0, 0.10);
-      --red: #be2633;
-      --red-soft: rgba(190, 38, 51, 0.10);
-      --purple: #6b42c4;
-      --purple-soft: rgba(107, 66, 196, 0.10);
-      --code-bg: #f0ede5;
-      --shadow: 0 2px 12px rgba(31, 36, 48, 0.06);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
 
     * {
@@ -87,6 +87,7 @@
     header.hero {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
       border-radius: var(--radius);
       padding: 24px 26px;
       margin-bottom: 16px;
@@ -235,7 +236,9 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       padding: 10px 0 12px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--border-soft);
@@ -285,18 +288,18 @@
     }
 
     .stage-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
     }
 
     .stage-header h2 {
@@ -398,15 +401,150 @@
       display: block;
     }
 
-    .kw { color: #ff9eb5; font-weight: 600; }
-    .ty { color: #8be9fd; }
-    .st { color: #a8e6a3; }
-    .cm { color: #9aa7c2; font-style: italic; }
+    .kw { color: #c026d3; font-weight: 600; }
+    .ty { color: #2563eb; font-weight: 600; }
+    .st { color: #059669; }
+    .cm { color: #64748b; font-style: italic; }
 
-    body.light .kw { color: #b4233b; }
-    body.light .ty { color: #1558b0; }
-    body.light .st { color: #1b6b3a; }
-    body.light .cm { color: #5f6777; }
+    body.dark .kw { color: #ff9eb5; }
+    body.dark .ty { color: #8be9fd; }
+    body.dark .st { color: #a8e6a3; }
+    body.dark .cm { color: #9aa7c2; }
+
+    /* Study Efficiency Enhancements */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      z-index: 100;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .read-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--purple), var(--green));
+      transition: width 0.08s linear;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid color-mix(in srgb, var(--green) 35%, transparent);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .rule-card.is-learned,
+    .case-card.is-learned {
+      border-color: color-mix(in srgb, var(--green) 50%, var(--border));
+      background: color-mix(in srgb, var(--green-soft) 28%, var(--surface));
+    }
+
+    .rule-card.hidden-by-learned,
+    .case-card.hidden-by-learned {
+      display: none !important;
+    }
+
+    .learn-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .learn-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .learn-btn.done {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .pre-wrap {
+      position: relative;
+    }
+
+    .copy-code-btn {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: all 0.15s;
+      z-index: 2;
+    }
+
+    .copy-code-btn:hover {
+      opacity: 1;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-code-btn.copied {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+      opacity: 1;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 50;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media print {
+      .read-progress, .learn-btn, .copy-code-btn, .back-to-top, .progress-pill { display: none !important; }
+    }
 
     /* Callouts */
     .callout {
@@ -863,6 +1001,7 @@
   </style>
 </head>
 <body>
+  <div class="read-progress" aria-hidden="true"><div id="readProgressBar" class="read-progress-bar"></div></div>
   <div class="container">
     <header class="hero">
       <span class="eyebrow">תכנות מונחה עצמים • Java</span>
@@ -894,10 +1033,12 @@
 
       <div class="toolbar">
         <div class="search-wrap">
-          <input id="searchInput" class="search-input" type="text" placeholder="חיפוש מהיר: הכלה, יהלום, תאריך לידה, super, protected, instanceof, static, ClassCastException, UML..." />
+          <input id="searchInput" class="search-input" type="text" placeholder="חיפוש מהיר (או / במקלדת): הכלה, יהלום, super, protected, instanceof, static..." />
         </div>
+        <span id="progressPill" class="progress-pill">התקדמות: 0 / 0</span>
+        <button id="hideLearnedBtn" class="btn" type="button">הצג רק מה שנותר</button>
         <button id="toggleExamplesBtn" class="btn" type="button">פתח את כל הדוגמאות והפתרונות</button>
-        <button id="themeBtn" class="btn" type="button">מצב בהיר</button>
+        <button id="themeBtn" class="btn" type="button">מצב כהה</button>
         <button id="printBtn" class="btn" type="button">הדפסה / PDF</button>
       </div>
     </header>
@@ -1799,9 +1940,15 @@
     });
 
     const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('oop_theme');
+    if (savedTheme === 'dark') {
+      document.body.classList.add('dark');
+      themeBtn.textContent = 'מצב בהיר';
+    }
     themeBtn.addEventListener('click', () => {
-      const isLight = document.body.classList.toggle('light');
-      themeBtn.textContent = isLight ? 'מצב כהה' : 'מצב בהיר';
+      const isDark = document.body.classList.toggle('dark');
+      themeBtn.textContent = isDark ? 'מצב בהיר' : 'מצב כהה';
+      localStorage.setItem('oop_theme', isDark ? 'dark' : 'light');
     });
 
     document.getElementById('printBtn').addEventListener('click', () => {
@@ -1813,25 +1960,140 @@
     const stages = Array.from(document.querySelectorAll('section.stage'));
     const noResults = document.getElementById('noResults');
 
+    function updateStageVisibility() {
+      let visibleCount = 0;
+      const allCards = [...ruleCards, ...caseCards()];
+      allCards.forEach(card => {
+        if (!card.classList.contains('hidden-by-search') &&
+            !card.classList.contains('hidden-by-filter') &&
+            !card.classList.contains('hidden-by-learned')) {
+          visibleCount++;
+        }
+      });
+
+      stages.forEach(stage => {
+        const hasVisible = stage.querySelector('.rule-card:not(.hidden-by-search):not(.hidden-by-learned), .case-card:not(.hidden-by-search):not(.hidden-by-filter):not(.hidden-by-learned)');
+        stage.style.display = hasVisible ? '' : 'none';
+      });
+
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
     searchInput.addEventListener('input', () => {
       const q = searchInput.value.trim().toLowerCase();
-      let visibleCount = 0;
-
       const allSearchables = [...ruleCards, ...caseCards()];
       allSearchables.forEach(card => {
         const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
         const match = !q || text.includes(q);
         card.classList.toggle('hidden-by-search', !match);
-        if (match && !card.classList.contains('hidden-by-filter')) visibleCount++;
       });
-
-      stages.forEach(stage => {
-        const hasVisible = stage.querySelector('.rule-card:not(.hidden-by-search), .case-card:not(.hidden-by-search):not(.hidden-by-filter)');
-        stage.style.display = hasVisible ? '' : 'none';
-      });
-
-      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      updateStageVisibility();
     });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+        searchInput.blur();
+      }
+    });
+
+    // Study Progress (Mark as Learned)
+    const LEARNED_KEY = 'oop_learned_items_v1';
+    let learnedSet = new Set(JSON.parse(localStorage.getItem(LEARNED_KEY) || '[]'));
+    const progressPill = document.getElementById('progressPill');
+    const hideLearnedBtn = document.getElementById('hideLearnedBtn');
+    let hideLearned = false;
+
+    const allStudyCards = [...ruleCards, ...caseCards()];
+    function updateProgressUI() {
+      progressPill.textContent = `התקדמות: ${learnedSet.size} / ${allStudyCards.length}`;
+    }
+
+    allStudyCards.forEach((card, idx) => {
+      const id = 'item-' + idx;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'learn-btn';
+
+      const syncBtn = () => {
+        const done = learnedSet.has(id);
+        card.classList.toggle('is-learned', done);
+        card.classList.toggle('hidden-by-learned', hideLearned && done);
+        btn.classList.toggle('done', done);
+        btn.textContent = done ? '✓ נלמד' : 'סמן כנלמד';
+      };
+
+      btn.addEventListener('click', () => {
+        if (learnedSet.has(id)) learnedSet.delete(id);
+        else learnedSet.add(id);
+        localStorage.setItem(LEARNED_KEY, JSON.stringify([...learnedSet]));
+        syncBtn();
+        updateProgressUI();
+        updateStageVisibility();
+      });
+
+      const targetRow = card.querySelector('.rule-title-row') || card.querySelector('.case-header');
+      if (targetRow) targetRow.appendChild(btn);
+      syncBtn();
+    });
+    updateProgressUI();
+
+    hideLearnedBtn.addEventListener('click', () => {
+      hideLearned = !hideLearned;
+      hideLearnedBtn.classList.toggle('active', hideLearned);
+      hideLearnedBtn.textContent = hideLearned ? 'הצג את הכל' : 'הצג רק מה שנותר';
+      allStudyCards.forEach((card, idx) => {
+        const done = learnedSet.has('item-' + idx);
+        card.classList.toggle('hidden-by-learned', hideLearned && done);
+      });
+      updateStageVisibility();
+    });
+
+    // Copy Code Buttons
+    document.querySelectorAll('pre').forEach(pre => {
+      const wrap = document.createElement('div');
+      wrap.className = 'pre-wrap';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'copy-code-btn';
+      copyBtn.textContent = 'העתק';
+      copyBtn.addEventListener('click', async () => {
+        const codeText = pre.innerText;
+        try {
+          await navigator.clipboard.writeText(codeText);
+          copyBtn.textContent = 'הועתק ✓';
+          copyBtn.classList.add('copied');
+          setTimeout(() => {
+            copyBtn.textContent = 'העתק';
+            copyBtn.classList.remove('copied');
+          }, 1500);
+        } catch (_) {}
+      });
+      wrap.appendChild(copyBtn);
+    });
+
+    // Reading Progress & Back to Top
+    const readProgressBar = document.getElementById('readProgressBar');
+    const backToTopBtn = document.createElement('button');
+    backToTopBtn.type = 'button';
+    backToTopBtn.className = 'back-to-top';
+    backToTopBtn.textContent = '▲ למעלה';
+    backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.body.appendChild(backToTopBtn);
+
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      readProgressBar.style.width = pct.toFixed(1) + '%';
+      backToTopBtn.classList.toggle('visible', window.scrollY > 450);
+    }, { passive: true });
 
     const pills = Array.from(document.querySelectorAll('.stage-pill'));
     const observer = new IntersectionObserver(entries => {
